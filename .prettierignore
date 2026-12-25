@@ -14,3 +14,5 @@
 
 # Ignore MDX files
 *.mdx
+# generated browser releases
+/public/play-assets/**
