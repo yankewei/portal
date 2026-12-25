@@ -1,0 +1,56 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/components/Main.astro";
+import config from "@/config";
+import { games } from "@/playground/games";
+---
+
+<Layout
+  title={`Playground | ${config.site.title}`}
+  description="Kewei Yan 的互动实验室，使用 AI 辅助制作的可试玩小游戏。"
+>
+  <Header />
+  <Main pageTitle="Playground" class="pt-8">
+    <p class="text-foreground/80 mb-8 leading-relaxed">
+      互动实验室。这里收集我用 AI
+      辅助开发的互动内容和小游戏，在浏览器里就能直接试玩。
+    </p>
+    <div class="grid gap-5 sm:grid-cols-2">
+      {
+        games.map(game => (
+          <a
+            href={`/play/${game.slug}/`}
+            class="group border-border hover:border-accent flex flex-col overflow-hidden rounded-xl border transition-colors"
+          >
+            <img
+              src={game.cover}
+              alt={game.title}
+              width="720"
+              height="480"
+              class="aspect-[3/2] w-full object-cover"
+              loading="lazy"
+            />
+            <div class="flex flex-1 flex-col gap-3 p-5">
+              <span class="text-muted-foreground text-xs">
+                {game.category} · Web
+              </span>
+              <h2 class="group-hover:text-accent text-xl font-semibold">
+                {game.title}
+              </h2>
+              <p class="text-muted-foreground text-xs">{game.englishTitle}</p>
+              <p class="text-foreground/75 flex-1 text-sm leading-relaxed">
+                {game.description}
+              </p>
+              <span class="text-accent mt-2 text-sm font-medium">
+                开始试玩 →
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </Main>
+  <Footer />
+</Layout>
