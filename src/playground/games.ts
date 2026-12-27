@@ -21,4 +21,15 @@ export const games = [
       "点击食材开始，等白圈与金圈重合时再点击。游戏中的时间仅供互动体验，并非真实烹饪时间。",
     cover: "/image/play/hotpot.jpg",
   },
+  {
+    slug: "fair-share",
+    title: "一碗水端平",
+    englishTitle: "Fair Share",
+    category: "休闲益智",
+    description:
+      "两只猫等着开饭！一刀切开食物，尽量让橘猫和灰猫分到一样重的两份，挑战五道菜。",
+    instructions:
+      "在食物上按住并划过（电脑用鼠标拖动），松手后自动称重。分得一样重，两只猫都会开心。点击换菜或重试，挑战五道菜全部平分。",
+    cover: "/image/play/fair-share.jpg",
+  },
 ] as const;
